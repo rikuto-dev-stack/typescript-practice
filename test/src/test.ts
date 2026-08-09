@@ -43,6 +43,19 @@ export const test = () => {
     // }
     // console.log(reverseArray(["A","B","C"], true));
 
+
+    type UserPropses = {
+        userId: number;
+        name: string;
+        age: number;
+        email: string;
+        isActive: boolean;
+    }
+
+    type AdminUserProps = UserPropses& {
+        role: string;
+    }
+
     const user = {
         userId: 1,
         name: "Mike",
@@ -50,23 +63,32 @@ export const test = () => {
         email: "mike@gmail.com",
         isActive: true,
     }
-    interface UserProps {
-        userISd: number;
+    interface UserProps {  //ここでオブジェクト内の変数の型を定義するinterface
+        userId: number;
         name: string;
         age: number;
         email: string;
         isActive: boolean;
     }
-    const createAccount = (accountInfo: UserProps) => {
+    
+    interface AdminUser extends UserProps{  //extendsは元の型を継承する型
+        role: string; 
+    }
+    
+    
+    const createAccount = (accountInfo: AdminUser) => {
     }
 
-    createAccount{
+    createAccount({
         userId: 1,
         name: "Mike",
         age:25,
         email: "mike@gmail.com",
         isActive: true,
-        
-    }
-
+        role: "Admin",
+    });
 }
+
+
+
+
