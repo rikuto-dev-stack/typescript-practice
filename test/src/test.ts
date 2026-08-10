@@ -44,50 +44,75 @@ export const test = () => {
     // console.log(reverseArray(["A","B","C"], true));
 
 
-    type UserPropses = {
-        userId: number;
-        name: string;
-        age: number;
-        email: string;
-        isActive: boolean;
-    }
+//     type UserPropses = {
+//         userId: number;
+//         name: string;
+//         age: number;
+//         email: string;
+//         isActive: boolean;
+//     }
 
-    type AdminUserProps = UserPropses& {
-        role: string;
-    }
+//     type AdminUserProps = UserPropses& {
+//         role: string;
+//     }
 
-    const user = {
-        userId: 1,
-        name: "Mike",
-        age:25,
-        email: "mike@gmail.com",
-        isActive: true,
-    }
-    interface UserProps {  //ここでオブジェクト内の変数の型を定義するinterface
-        userId: number;
-        name: string;
-        age: number;
-        email: string;
-        isActive: boolean;
-    }
+//     const user = {
+//         userId: 1,
+//         name: "Mike",
+//         age:25,
+//         email: "mike@gmail.com",
+//         isActive: true,
+//     }
+//     interface UserProps {  //ここでオブジェクト内の変数の型を定義するinterface
+//         userId: number;
+//         name: string;
+//         age: number;
+//         email: string;
+//         isActive: boolean;
+//     }
     
-    interface AdminUser extends UserProps{  //extendsは元の型を継承する型
-        role: string; 
-    }
+//     interface AdminUser extends UserProps{  //extendsは元の型を継承する型
+//         role: string; 
+//     }
     
     
-    const createAccount = (accountInfo: AdminUser) => {
-    }
+//     const createAccount = (accountInfo: AdminUser) => {
+//     }
 
-    createAccount({
-        userId: 1,
-        name: "Mike",
-        age:25,
-        email: "mike@gmail.com",
-        isActive: true,
-        role: "Admin",
-    });
+//     createAccount({
+//         userId: 1,
+//         name: "Mike",
+//         age:25,
+//         email: "mike@gmail.com",
+//         isActive: true,
+//         role: "Admin",
+//     }) ;
+
+class User{  //classは設計図のようなもの
+    userId: number;
+    name: string;
+    age:number;
+    email: string;
+    isActive: boolean;
+
+    constructor(userId: number, name: string, age: number, email: string, isActive: boolean){ //constructorはuserを作る時の初期設定
+        this.userId = userId;
+        this.name = name;
+        this.age = age;
+        this.email = email;
+        this.isActive = isActive;
+    }
+ getProfile(): string {
+    return 'Name: ${this.name}, Age: ${thi.age}';
+ }
 }
+const user = new User(1, "Mike", 25, "mike@gmail.com", true);
+//public,private,protected
+
+
+
+
+ }
 
 
 
